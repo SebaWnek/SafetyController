@@ -45,6 +45,14 @@ void log_write(log_entry_t *entry)
 log_entry_t log_read(uint32_t address)
 {
 	log_entry_t entry = {0};
+	if(address > MB85RC256V_MAX_ADDRESS)
+	{
+		return entry; // Return empty entry if address is out of bounds
+	}
+	if(address % LOG_ENTRY_SIZE != 0)
+	{
+		return entry; // Return empty entry if address is not aligned to log entry size
+	}
 	MB85RC256V_ReadPage(address, (uint8_t *)&entry, LOG_ENTRY_SIZE);
 	return entry;
 }
