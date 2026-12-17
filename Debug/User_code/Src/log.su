@@ -1,0 +1,7 @@
+../User_code/Src/log.c:24:6:log_init	8	static
+../User_code/Src/log.c:29:6:log_write	16	static
+../User_code/Src/log.c:45:13:log_read	56	static
+../User_code/Src/log.c:52:6:log_send_all_entries	88	static
+../User_code/Src/log.c:69:13:find_next_empty_entry	1064	static
+../User_code/Src/log.c:113:6:log_clear_all_entries	1048	static
+../User_code/Src/log.c:132:6:log_send_count	104	static

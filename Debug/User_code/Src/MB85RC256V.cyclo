@@ -1,0 +1,5 @@
+../User_code/Src/MB85RC256V.c:13:6:MB85RC256V_Init	1
+../User_code/Src/MB85RC256V.c:17:6:MB85RC256V_WriteByte	2
+../User_code/Src/MB85RC256V.c:24:6:MB85RC256V_WritePage	2
+../User_code/Src/MB85RC256V.c:31:6:MB85RC256V_ReadByte	2
+../User_code/Src/MB85RC256V.c:38:6:MB85RC256V_ReadPage	2

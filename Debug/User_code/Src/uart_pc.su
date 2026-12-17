@@ -1,0 +1,2 @@
+../User_code/Src/uart_pc.c:15:6:UART_PC_ProcessReceivedData	40	static
+../User_code/Src/uart_pc.c:46:6:UART_PC_SendData	24	static
