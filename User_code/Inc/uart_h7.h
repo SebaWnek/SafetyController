@@ -36,8 +36,24 @@ typedef struct {
 	uint8_t log_level;        // Log level (e.g., DEBUG, INFO, WARN, ERROR)
 	uint8_t log_type;         // Log type (e.g., POWER_CUT, EMERGENCY_STOP_TRIGGERED)
 	uint8_t reserved[2];      // Reserved bytes for alignment
-	uint8_t data[20];          // Log data (up to 20 bytes)
+	union {
+		uint8_t data[20];
+		log_empty_t empty;
+		log_text_t text;
+		log_power_cut_t power_cut;
+		log_ip_address_t ip_address;
+		log_udp_server_t udp_server;
+		log_udp_endpoint_t udp_endpoint;
+		log_status_t status;
+		general_time_t synchronized_time;
+		log_g4_i2c_error_t g4_i2c_error;
+		log_g4_encoder_magnet_status_t g4_encoder_magnet_status;
+		log_g4_unknown_fdcan_message_t g4_unknown_fdcan_message;
+		log_g4_invalid_mux_channel_t g4_invalid_mux_channel;
+	};
 } UART_H7_WriteLogData;
+
+_Static_assert(sizeof(UART_H7_WriteLogData) == 24U, "UART_H7_WriteLogData must be 24 bytes");
 
 typedef struct {
 	uint8_t hours;

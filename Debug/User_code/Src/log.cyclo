@@ -1,7 +1,7 @@
 ../User_code/Src/log.c:24:6:log_init	1
 ../User_code/Src/log.c:29:6:log_write	2
-../User_code/Src/log.c:45:13:log_read	1
-../User_code/Src/log.c:52:6:log_send_all_entries	3
-../User_code/Src/log.c:69:13:find_next_empty_entry	6
-../User_code/Src/log.c:113:6:log_clear_all_entries	3
-../User_code/Src/log.c:132:6:log_send_count	5
+../User_code/Src/log.c:45:13:log_read	3
+../User_code/Src/log.c:60:6:log_send_all_entries	3
+../User_code/Src/log.c:77:13:find_next_empty_entry	6
+../User_code/Src/log.c:121:6:log_clear_all_entries	3
+../User_code/Src/log.c:140:6:log_send_count	5

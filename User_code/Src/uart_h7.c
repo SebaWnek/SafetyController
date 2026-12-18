@@ -32,9 +32,67 @@ void UART_H7_ProcessReceivedData(uint16_t received_size)
 			log_entry_t entry = {0};
 			entry.log_level = message.write_log.log_level;
 			entry.log_type = message.write_log.log_type;
-			for(int i = 0; i < 20; i++)
+			switch (entry.log_type)
 			{
-				entry.empty.data[i] = message.write_log.data[i]; // Copy the log data from the message to the log entry
+				case LOG_TYPE_EMPTY:
+				case LOG_TYPE_EMERGENCY_STOP_TRIGGERED:
+				case LOG_TYPE_CM7_STARTED:
+				case LOG_TYPE_CM4_STARTED:
+				case LOG_TYPE_SNTP_CLIENT_STARTED:
+					memcpy(&entry.empty, &message.write_log.empty, sizeof(entry.empty));
+					break;
+				case LOG_TYPE_TEXT:
+					memcpy(&entry.text, &message.write_log.text, sizeof(entry.text));
+					break;
+				case LOG_TYPE_POWER_CUT:
+					memcpy(&entry.power_cut, &message.write_log.power_cut, sizeof(entry.power_cut));
+					break;
+				case LOG_TYPE_IP_ADDRESS_ACQUIRED:
+				case LOG_TYPE_SNTP_SERVER_RESOLVED:
+					memcpy(&entry.ip_address, &message.write_log.ip_address, sizeof(entry.ip_address));
+					break;
+				case LOG_TYPE_UDP_SERVER_STARTED:
+					memcpy(&entry.udp_server, &message.write_log.udp_server, sizeof(entry.udp_server));
+					break;
+				case LOG_TYPE_UDP_PEER_CAPTURED:
+					memcpy(&entry.udp_endpoint, &message.write_log.udp_endpoint,
+							sizeof(entry.udp_endpoint));
+					break;
+				case LOG_TYPE_IP_ADDRESS_SET_FAILED:
+				case LOG_TYPE_UDP_SOCKET_CREATE_FAILED:
+				case LOG_TYPE_UDP_SOCKET_BIND_FAILED:
+				case LOG_TYPE_UDP_SOCKET_RECEIVE_FAILED:
+				case LOG_TYPE_SNTP_START_FAILED:
+				case LOG_TYPE_SNTP_TIME_UPDATE_FAILED:
+					memcpy(&entry.status, &message.write_log.status, sizeof(entry.status));
+					break;
+				case LOG_TYPE_RTC_SYNCHRONIZED:
+					memcpy(&entry.synchronized_time, &message.write_log.synchronized_time,
+							sizeof(entry.synchronized_time));
+					break;
+				case LOG_TYPE_G4_I2C_ERROR:
+					memcpy(&entry.g4_i2c_error, &message.write_log.g4_i2c_error,
+							sizeof(entry.g4_i2c_error));
+					break;
+				case LOG_TYPE_G4_ENCODER_MAGNET_STATUS:
+					memcpy(&entry.g4_encoder_magnet_status,
+							&message.write_log.g4_encoder_magnet_status,
+							sizeof(entry.g4_encoder_magnet_status));
+					break;
+				case LOG_TYPE_G4_UNKNOWN_FDCAN_MESSAGE:
+					memcpy(&entry.g4_unknown_fdcan_message,
+							&message.write_log.g4_unknown_fdcan_message,
+							sizeof(entry.g4_unknown_fdcan_message));
+					break;
+				case LOG_TYPE_G4_INVALID_MUX_CHANNEL:
+					memcpy(&entry.g4_invalid_mux_channel,
+							&message.write_log.g4_invalid_mux_channel,
+							sizeof(entry.g4_invalid_mux_channel));
+					break;
+				default:
+					memcpy(entry.empty.data, message.write_log.data,
+							sizeof(entry.empty.data));
+					break;
 			}
 			log_write(&entry); // Write the log entry to the log system
 			break;

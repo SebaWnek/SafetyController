@@ -12,6 +12,8 @@
 
 uint8_t uart_pc_rx_buffer[UART_PC_RX_BUFFER_SIZE]; // Buffer to hold received data
 
+static void send_handshake_response(void);
+
 void UART_PC_ProcessReceivedData(uint16_t received_size)
 {
 	if (received_size < sizeof(uint8_t) || received_size > UART_PC_RX_BUFFER_SIZE)
@@ -24,6 +26,9 @@ void UART_PC_ProcessReceivedData(uint16_t received_size)
 
 	switch(message.command)
 	{
+		case UART_PC_CMD_HANDSHAKE:
+			send_handshake_response(); // Send handshake response
+			break;
 		case UART_PC_CMD_SEND_LOGS:
 			log_send_all_entries(); // Call function to send all log entries
 			break;
@@ -49,4 +54,10 @@ void UART_PC_SendData(uint8_t *data, uint16_t length)
 	{
 		Error_Handler();
 	}
+}
+
+static void send_handshake_response(void)
+{
+	uint8_t handshake = (uint8_t)UART_PC_CMD_HANDSHAKE;
+	UART_PC_SendData(&handshake, sizeof(handshake)); // Send handshake response
 }

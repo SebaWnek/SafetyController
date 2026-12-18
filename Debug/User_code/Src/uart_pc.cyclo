@@ -1,2 +1,3 @@
-../User_code/Src/uart_pc.c:15:6:UART_PC_ProcessReceivedData	8
-../User_code/Src/uart_pc.c:46:6:UART_PC_SendData	2
+../User_code/Src/uart_pc.c:17:6:UART_PC_ProcessReceivedData	10
+../User_code/Src/uart_pc.c:51:6:UART_PC_SendData	2
+../User_code/Src/uart_pc.c:59:13:send_handshake_response	1
